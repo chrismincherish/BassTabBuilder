@@ -35,7 +35,7 @@ details.panel>summary::before{content:"";width:7px;height:7px;border-right:2px s
 details.panel[open]>summary::before{transform:rotate(45deg)}
 details.panel>div{margin-top:10px}.stack{display:grid;gap:10px}
 .row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
-.hint{font-size:13px;color:var(--mut);padding:2px 0}
+.clr{align-self:flex-end}.hint{font-size:13px;color:var(--mut);padding:2px 0}
 .wrap{padding:14px 12px calc(var(--dockh,300px) + 40px);max-width:940px;margin:0 auto}
 .welcome{background:var(--wood2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .welcome b{font:800 18px "Bricolage Grotesque",Figtree,sans-serif;display:block;margin-bottom:2px}
@@ -80,7 +80,7 @@ pre{background:#120d0a;border:1px solid var(--line);color:var(--pearl);padding:1
 </header>
 <div id="pdfmsg" class="msg" role="status"></div>
 <details class="panel pb"><summary>Song details</summary>
-<div class="stack"><div class="row"><label>Title<input id="title" placeholder="Song title"></label><label>Artist<input id="comp" size="12" placeholder="Artist"></label><label>Instrument<input id="inst" size="12"></label><label>Tempo (bpm)<input id="tempo" size="4" inputmode="numeric" placeholder="90"></label><label>Time signature<select id="tsel"><option>2/4</option><option>3/4</option><option>4/4</option><option>5/4</option><option>6/4</option><option>7/4</option><option>2/2</option><option>3/8</option><option>5/8</option><option>6/8</option><option>7/8</option><option>9/8</option><option>12/8</option></select></label><label>First bar number<input id="start" size="3" inputmode="numeric"></label><label>Credit line<input id="credit" size="18" placeholder="Your name"></label></div>
+<div class="stack"><div class="row"><label>Title<input id="title" placeholder="Song title"></label><label>Artist<input id="comp" size="12" placeholder="Artist"></label><label>Instrument<input id="inst" size="12"></label><label>Tempo (bpm)<input id="tempo" size="4" inputmode="numeric" placeholder="90"></label><label>Time signature<select id="tsel"><option>2/4</option><option>3/4</option><option>4/4</option><option>5/4</option><option>6/4</option><option>7/4</option><option>2/2</option><option>3/8</option><option>5/8</option><option>6/8</option><option>7/8</option><option>9/8</option><option>12/8</option></select></label><label>First bar number<input id="start" size="3" inputmode="numeric"></label></div>
 <div class="g"><span>On the sheet</span><label class="ck"><input type="checkbox" id="ckl" checked>Legend</label><label class="ck"><input type="checkbox" id="ckr">Print rests</label></div></div>
 </details>
 <details class="panel pb"><summary>Bars, techniques and repeats</summary>
@@ -92,9 +92,9 @@ pre{background:#120d0a;border:1px solid var(--line);color:var(--pearl);padding:1
 <div class="g"><span>Repeats</span><button id="brs">|: Repeat start</button><button id="bre">Repeat end :|</button></div></div>
 </details>
 <details class="panel pb"><summary>Chords, labels and positions</summary>
-<div class="stack"><div class="row"><label>Section label<input id="sec" size="12" placeholder="Verse"></label><label>Chord<input id="ch" size="8" placeholder="Am"></label><label>Blue note<input id="note" size="16" placeholder="Start with vocals"></label></div>
+<div class="stack"><div class="row"><label>Section label<input id="sec" size="12" placeholder="Verse"></label><button class="clr" data-clr="sec" title="Delete the section label">✕</button><label>Chord<input id="ch" size="8" placeholder="Am"></label><button class="clr" data-clr="ch" title="Delete the chord">✕</button><label>Blue note<input id="note" size="16" placeholder="Start with vocals"></label><button class="clr" data-clr="note" title="Delete the blue note">✕ Delete</button></div>
 <div class="g"><span>Move chord</span><button data-nc="-3,0">◀</button><button data-nc="3,0">▶</button><button data-nc="0,-3">▲</button><button data-nc="0,3">▼</button><button id="bcr">Reset position</button></div>
-<div class="hint">The Chord box in the bottom bar edits the chord on the selected note too. These apply to the selected note. You can also drag a chord, section label or blue note on the sheet.</div></div>
+<div class="hint">The Chord box in the bottom bar edits the chord on the selected note too. These apply to the selected note. Drag a chord, section label or blue note on the sheet to move it, or double-click it to delete it.</div></div>
 </details>
 <details class="panel pb"><summary>Tips and keyboard shortcuts</summary>
 <div class="hint">Tap a bar on the sheet, choose a note length, then tap a spot on the fretboard to write that note. On a keyboard: type a fret number (frets above 12 too), ↑ ↓ change string, x mutes, space adds a rest, ← → move, Backspace deletes, w h q e s set the length, “.” makes it dotted, t ties. Undo and redo: Ctrl+Z and Ctrl+Y (Cmd on a Mac), or the Undo and Redo buttons. Copy and paste a whole bar: Ctrl+C and Ctrl+V, or the Copy bar and Paste bar buttons. Press any key or tap the sheet to stop playback. The ⌄ button hides the fretboard to give you more room.</div>
@@ -168,7 +168,7 @@ else o+=`<path d="M${it[0].x} ${y2}Q${it[0].x+4} ${y2-1} ${it[0].x+4.6} ${y2-6}$
 it.forEach((q,i)=>{if(q.e.d!=1)return;const nx=it[i+1],pv=it[i-1];
 if(nx&&nx.e.d==1)o+=`<line x1="${q.x}" x2="${nx.x}" y1="${y2-3}" y2="${y2-3}" stroke="#000" stroke-width="1.6"/>`;
 else if(!(pv&&pv.e.d==1)&&it.length>1)o+=`<line x1="${q.x}" x2="${q.x+(nx?4:-4)}" y1="${y2-3}" y2="${y2-3}" stroke="#000" stroke-width="1.6"/>`})});
-const NP=Math.floor(YT(rows-1)/842)+1;let pgs='';for(let k=0;k<NP;k++)pgs+=`<svg class="pg" tabindex="0" viewBox="0 ${k*842} 595 842" role="img" aria-label="Page ${k+1}">${o}<text x="297.5" y="${k*842+822}" text-anchor="middle" font-family="${TF}" font-size="10">${esc(D.credit)}</text><text x="555" y="${k*842+822}" text-anchor="end" font-family="${SF}" font-size="8" fill="#999">${NP>1?'Page '+(k+1)+' of '+NP:''}</text></svg>`;$('pages').innerHTML=pgs;
+const NP=Math.floor(YT(rows-1)/842)+1;let pgs='';for(let k=0;k<NP;k++)pgs+=`<svg class="pg" tabindex="0" viewBox="0 ${k*842} 595 842" role="img" aria-label="Page ${k+1}">${o}<text x="555" y="${k*842+822}" text-anchor="end" font-family="${SF}" font-size="8" fill="#999">${NP>1?'Page '+(k+1)+' of '+NP:''}</text></svg>`;$('pages').innerHTML=pgs;
 const ce=D.ev[cur];if(ce&&ce.f!=null){const mm={0:[0,0],16:[16,0],8:[8,0],4:[4,0],2:[2,0],1:[1,0],12:[8,1],6:[4,1],3:[2,1]}[ce.d];if(mm){dur=mm[0];dot=!!mm[1]}}
 document.querySelectorAll('[data-d]').forEach(b=>b.classList.toggle('on',+b.dataset.d==dur));
 document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s==str));
@@ -238,22 +238,23 @@ const fb=$('fb');function buildFB(){let o='<span></span>';for(let f=0;f<=12;f++)
 for(let s=0;s<S.length;s++){o+=`<button class="lbl" data-s="${s}" title="${S[s]} string">${S[s]}</button>`;for(let f=0;f<=12;f++)o+=`<button class="fc" data-fs="${s}" data-ff="${f}" aria-label="${S[s]} string, fret ${f}"><b>${f}</b></button>`}fb.innerHTML=o}
 fb.onclick=e=>{const l=e.target.closest('.lbl');if(l){str=+l.dataset.s;draw();return}const c=e.target.closest('.fc');if(!c)return;str=+c.dataset.fs;put(c.dataset.ff);draw()};
 $('bl').onclick=()=>{cur=Math.max(0,cur-1);const t=D.ev[cur];if(t&&t.f!=null)str=t.s;draw()};$('br').onclick=()=>{cur=Math.min(D.ev.length,cur+1);const t=D.ev[cur];if(t&&t.f!=null)str=t.s;draw()};
-['title','inst','comp','tempo','credit'].forEach(k=>{$(k).value=D[k]||'';$(k).oninput=()=>{D[k]=$(k).value;draw()}});
+['title','inst','comp','tempo'].forEach(k=>{$(k).value=D[k]||'';$(k).oninput=()=>{D[k]=$(k).value;draw()}});
 $('start').value=D.start||1;$('start').oninput=()=>{D.start=Math.max(1,parseInt($('start').value)||1);draw()};
 $('chq').oninput=()=>{const e=D.ev[cur];if(e){e.ch=$('chq').value;draw()}};
 $('chq').onkeydown=k=>{if(k.key=='Enter'){k.preventDefault();const{L}=lay(),q=L[Math.min(cur,L.length-1)],nx=L.find(x=>x.m>q.m);if(nx){cur=nx.i;draw();$('chq').select()}else toast('That was the last bar.')}};
+document.querySelectorAll('.clr').forEach(b=>b.onclick=()=>{const e=D.ev[cur],k=b.dataset.clr;if(!e||!e[k]){toast('Select a note that has one first.');return}e[k]='';if(e.o)delete e.o[k];draw();toast('Deleted.')});
 ['sec','note','ch'].forEach(k=>$(k).oninput=()=>{const e=D.ev[cur];if(e){e[k]=$(k).value;draw()}});
 const TS=()=>{const t=String(D.ts||'4/4').split('/').map(Number);return t.length==2&&t[0]>0&&[2,4,8].includes(t[1])?t:[4,4]};
 const BU=()=>16/TS()[1],GU=()=>{const[n,d]=TS();return d==8&&n%3==0?6:16/d};
 function setTS(v){const old=BARN;D.ts=v;BARN=TS()[0]*16/TS()[1];if(BARN!=old&&D.ev.length){const out=[];let p=0;D.ev.forEach(e=>{let rem=e.d;if(rem==0){out.push(e);return}let first=true;while(rem>0){const room=BARN-p,take=Math.min(rem,room),pcs=SPL(take);pcs.forEach((v,k)=>{const c=Object.assign({},e,{d:v});if(!first||k>0){delete c.sec;delete c.note;delete c.rs;delete c.ch;delete c.sb;delete c.o}if(!(rem-take==0&&k==pcs.length-1)&&e.f!=null)c.t=true;if(!(rem-take==0&&k==pcs.length-1))delete c.re;if(rem-take>0||k<pcs.length-1)delete c.sa;if(e.f!=null&&!(first&&k==0)){c.m='';delete c.sa&&0}out.push(c);first=false});rem-=take;p+=take;if(p>=BARN)p=0}});D.ev=out;cur=Math.min(cur,D.ev.length)}}
 function applyInst(){const n=[4,5,6].includes(+D.strings)?+D.strings:4;D.strings=n;S=NAMES[n];BARN=TS()[0]*16/TS()[1];$('tsel').value=TS().join('/');str=Math.min(str,n-1);D.ev.forEach(e=>{if(e.s>n-1)e.s=n-1});$('insel').value=n;buildFB()}
-function setD(j){D=Object.assign({title:'',inst:'Electric Bass',comp:'',tempo:'70',credit:'',start:1,legend:true,rests:false,strings:4,ev:[]},j);if(!D.ev.length)D.ev=blank().ev;applyInst();$('ckr').checked=!!D.rests;$('ckl').checked=D.legend!==false;cur=0;['title','inst','comp','tempo','credit'].forEach(k=>$(k).value=D[k]||'');$('start').value=D.start||1;draw()}
+function setD(j){D=Object.assign({title:'',inst:'Electric Bass',comp:'',tempo:'70',credit:'',start:1,legend:true,rests:false,strings:4,ev:[]},j);if(!D.ev.length)D.ev=blank().ev;applyInst();$('ckr').checked=!!D.rests;$('ckl').checked=D.legend!==false;cur=0;['title','inst','comp','tempo'].forEach(k=>$(k).value=D[k]||'');$('start').value=D.start||1;draw()}
 $('bimp').onclick=()=>{$('iobox').classList.remove('hid');$('io').value='';$('iomsg').textContent='Paste, or choose a .json file.'};
 $('bload').onclick=()=>{try{const j=JSON.parse($('io').value);if(!j||!Array.isArray(j.ev))throw 0;setD(j);$('iomsg').textContent='Loaded.'}catch(e){$('iomsg').textContent='That text is not a valid tab.'}};
 $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('io').value=r.result;$('bload').click()};r.readAsText(f)};
 $('ckr').checked=!!D.rests;$('ckl').checked=D.legend!==false;$('ckr').onchange=()=>{D.rests=$('ckr').checked;draw()};$('ckl').onchange=()=>{D.legend=$('ckl').checked;draw()};
-let dr=null;
-$('pages').addEventListener('pointerdown',e=>{const t=e.target.closest('[data-k]');if(!t)return;const sv=t.ownerSVGElement,i=+t.dataset.n,k=t.dataset.k,ev=D.ev[i];if(!ev)return;ev.o=ev.o||{};dr={t,i,k,x:e.clientX,y:e.clientY,o:(ev.o[k]||[0,0]).slice(),s:sv.viewBox.baseVal.width/sv.getBoundingClientRect().width};try{t.setPointerCapture(e.pointerId)}catch(x){}cur=i;e.preventDefault()});
+let dr=null,lastLbl=null;
+$('pages').addEventListener('pointerdown',e=>{const t=e.target.closest('[data-k]');if(!t)return;const sv=t.ownerSVGElement,i=+t.dataset.n,k=t.dataset.k,ev=D.ev[i];if(!ev)return;const now=Date.now();if(lastLbl&&lastLbl.n==i&&lastLbl.k==k&&now-lastLbl.t<450){lastLbl=null;ev[k]='';if(ev.o)delete ev.o[k];cur=i;e.preventDefault();draw();toast('Deleted. Press Undo to bring it back.');return}lastLbl={n:i,k,t:now};ev.o=ev.o||{};dr={t,i,k,x:e.clientX,y:e.clientY,o:(ev.o[k]||[0,0]).slice(),s:sv.viewBox.baseVal.width/sv.getBoundingClientRect().width};try{t.setPointerCapture(e.pointerId)}catch(x){}cur=i;e.preventDefault()});
 addEventListener('pointermove',e=>{if(!dr)return;const dx=(e.clientX-dr.x)*dr.s,dy=(e.clientY-dr.y)*dr.s;D.ev[dr.i].o[dr.k]=[Math.round((dr.o[0]+dx)*10)/10,Math.round((dr.o[1]+dy)*10)/10];dr.t.setAttribute('transform',`translate(${dx} ${dy})`)});
 addEventListener('pointerup',()=>{if(dr){dr=null;draw()}});
 document.querySelectorAll('[data-nc]').forEach(b=>b.onclick=()=>{const e=D.ev[cur];if(!e||!e.ch)return;const[dx,dy]=b.dataset.nc.split(',').map(Number);e.o=e.o||{};const o=e.o.ch||[0,0];e.o.ch=[o[0]+dx,o[1]+dy];draw()});
@@ -314,7 +315,7 @@ new ResizeObserver(()=>document.documentElement.style.setProperty('--dockh',docu
 let undoS=[],redoS=[],lastSnap=null,coal=false,lastCoalT=0,lastWasCoal=false;
 function urBtn(){$('bundo').disabled=!undoS.length;$('bredo').disabled=!redoS.length}
 function track(){const s=JSON.stringify(D);if(lastSnap==null){lastSnap=s;return}if(s===lastSnap)return;const now=Date.now();if(!(coal&&lastWasCoal&&now-lastCoalT<1000)){undoS.push(lastSnap);if(undoS.length>100)undoS.shift()}redoS=[];lastWasCoal=coal;lastCoalT=now;lastSnap=s;coal=false;urBtn()}
-function restore(s){if(pl)stop();D=JSON.parse(s);lastSnap=s;['title','inst','comp','tempo','credit'].forEach(k=>$(k).value=D[k]||'');$('start').value=D.start||1;$('ckr').checked=!!D.rests;$('ckl').checked=D.legend!==false;applyInst();cur=Math.min(cur,D.ev.length);draw()}
+function restore(s){if(pl)stop();D=JSON.parse(s);lastSnap=s;['title','inst','comp','tempo'].forEach(k=>$(k).value=D[k]||'');$('start').value=D.start||1;$('ckr').checked=!!D.rests;$('ckl').checked=D.legend!==false;applyInst();cur=Math.min(cur,D.ev.length);draw()}
 function undoDo(){if(!undoS.length)return;redoS.push(lastSnap);restore(undoS.pop());urBtn()}
 function redoDo(){if(!redoS.length)return;undoS.push(lastSnap);restore(redoS.pop());urBtn()}
 $('bundo').onclick=undoDo;$('bredo').onclick=redoDo;urBtn();
